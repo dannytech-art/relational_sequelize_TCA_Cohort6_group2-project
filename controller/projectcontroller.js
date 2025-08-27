@@ -20,3 +20,17 @@ exports.CreateProject = async (req,res)=>{
     })
  }
 }
+exports.DeleteAllprojects = async (req,res)=>{
+  try {
+    const deleteprojects = await ProjectTable.destroy({ where: {} })
+    return res.status(200).json({
+        message: "deleted successfully",
+        data: deleteprojects
+      }) 
+  } catch (error) {
+    res.status(500).json({
+        message:"internal server error",
+        error:error.message
+      })  
+  }
+}

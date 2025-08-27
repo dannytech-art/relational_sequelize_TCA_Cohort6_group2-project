@@ -31,3 +31,17 @@ exports.GetallMembers = async (req,res)=>{
       })  
     }
 }
+exports.DeleteAllMembers = async (req,res)=>{
+  try {
+    const deleteMembers = await memberTable.destroy({ where: {} })
+    return res.status(200).json({
+        message: "deleted successfully",
+        data: deleteMembers
+      }) 
+  } catch (error) {
+    res.status(500).json({
+        message:"internal server error",
+        error:error.message
+      })  
+  }
+}

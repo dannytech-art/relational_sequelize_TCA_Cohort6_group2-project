@@ -1,6 +1,6 @@
 const router = require ("express").Router()
-const{CreateProject}= require("../controller/projectcontroller")
+const{CreateProject, DeleteAllprojects}= require("../controller/projectcontroller")
 
-router.post("/projectpost/:id",CreateProject)
-
+router.post("/project/:id",CreateProject)
+router.delete("/projects",DeleteAllprojects)
 module.exports = router
